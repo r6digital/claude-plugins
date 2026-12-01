@@ -233,10 +233,10 @@ app.use('/static', express.static('public', {
 
 // Cache-Control for API responses: pick one policy per response
 if (responseIsPublic) {
-  // Safe for anyone to request without signing in
+  // Same for everyone at this URL, with no sign-in or cookie (not a cart or session)
   res.set('Cache-Control', 'public, max-age=300'); // shared caches may store it
 } else {
-  // Anything behind authentication, including per-account data
+  // Anything tied to a login, cookie or session
   res.set('Cache-Control', 'no-store');
 }
 ```
