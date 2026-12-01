@@ -21,9 +21,10 @@ file, as the licence requires.
 
 ## How we version this copy
 
-The version has two parts. `0.6.9` is the upstream version we started from.
-`+r6.2` is our revision of that base. The revision increases when we change this
-copy. The base changes only when we take a newer upstream commit.
+The version has two parts. `0.6.18` is the upstream version this copy is based
+on. `+r6.2` is our revision of that base. The revision increases when we change
+this copy. The base changes only when we take a newer upstream commit, and the
+revision then restarts at `+r6.1`.
 
 Both `.claude-plugin/plugin.json` and the repository marketplace file must show
 the same version.
