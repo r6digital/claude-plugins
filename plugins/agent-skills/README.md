@@ -5,8 +5,8 @@ It gives Claude Code a set of engineering skills for the full development
 cycle: specify, plan, build, test, review, and ship.
 
 Read [ATTRIBUTION.md](./ATTRIBUTION.md) for the upstream commit, the licence,
-and every difference from upstream. We removed two optional hooks and corrected
-one test. The licence is MIT.
+and every difference from upstream. We removed two optional hooks, pinned a model
+to each agent, and added three agents. The licence is MIT.
 
 ## Commands
 
@@ -24,10 +24,11 @@ form. The short form `/spec` does not reach this plugin.
 | `/agent-skills:constraints` | Write this project's quality bar to `CONSTRAINTS.md`. |
 | `/agent-skills:code-simplify` | Reduce complexity without changing behaviour. |
 | `/agent-skills:webperf` | Audit web performance and Core Web Vitals. |
+| `/agent-skills:a11y` | Audit accessibility against WCAG 2.2 AA. |
 
 ## Skills
 
-The plugin also carries 25 model-invoked skills. Claude selects them by task,
+The plugin also carries 26 model-invoked skills. Claude selects them by task,
 without a command. Examples: `agent-skills:test-driven-development`,
 `agent-skills:security-and-hardening`, `agent-skills:debugging-and-error-recovery`.
 
@@ -36,27 +37,27 @@ the token cost of each one.
 
 ## Agents
 
-Four subagents ship with the plugin. Address them by their scoped names:
+Eight subagents ship with the plugin. Address them by their scoped names:
 
 - `agent-skills:code-reviewer`
 - `agent-skills:security-auditor`
 - `agent-skills:test-engineer`
 - `agent-skills:web-performance-auditor`
+- `agent-skills:accessibility-auditor`
+- `agent-skills:chore` (ours)
+- `agent-skills:implementer` (ours)
+- `agent-skills:architect` (ours)
+
+Each agent pins a model. [docs/agents.md](./docs/agents.md) and the model
+routing table in [references/orchestration-patterns.md](./references/orchestration-patterns.md)
+give the model and trigger for each one.
 
 ## Session hook
 
-The plugin registers one `SessionStart` hook. It reads the
-`using-agent-skills` meta-skill into every new session so Claude can choose the
-right skill.
-
-The hook needs `jq` on `PATH`. Without `jq` the hook prints a notice and exits
-without an error. The skills still work; only the discovery guide is absent.
-Cloud session images do not always carry `jq`. Add it to the image, or accept
-the notice.
-
-To remove the hook, delete `hooks/hooks.json` from this directory. Record the
-deletion in [ATTRIBUTION.md](./ATTRIBUTION.md), because it makes this copy
-differ from upstream.
+The plugin registers no hooks. Upstream stopped wiring
+`hooks/session-start.sh` in 0.6.18: Claude Code already picks skills from their
+descriptions, and the hook ran a second router on top. The script and its test
+stay in `hooks/`, unwired, as upstream ships them.
 
 Upstream ships two more optional hooks, `simplify-ignore` and `sdd-cache`. We
 removed both. [ATTRIBUTION.md](./ATTRIBUTION.md) gives the reason for each one.
@@ -65,18 +66,6 @@ build if they return.
 
 ## Token cost
 
-The plugin adds about 2,600 tokens to every session. That is the always-on cost
-of 34 skill descriptions and 4 agent descriptions. Each skill costs more only
-when it fires.
-
-## Known upstream defects
-
-One upstream defect is still here. Report it upstream. Decide separately whether
-to correct it in this copy, and record the decision in
-[ATTRIBUTION.md](./ATTRIBUTION.md).
-
-### `skills/idea-refine/SKILL.md` gives a relative script path
-
-It calls `bash skills/idea-refine/scripts/idea-refine.sh`, which resolves
-against your project, not the plugin. Use
-`"${CLAUDE_PLUGIN_ROOT}"/skills/idea-refine/scripts/idea-refine.sh`.
+The plugin adds the descriptions of 26 skills, 10 commands and 8 agents to every
+session. Each skill costs more only when it fires. Run
+`claude plugin details agent-skills@r6digital-plugins` for the current figure.
