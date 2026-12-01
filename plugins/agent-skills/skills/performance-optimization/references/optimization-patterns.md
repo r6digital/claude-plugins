@@ -231,8 +231,11 @@ app.use('/static', express.static('public', {
   immutable: true,        // Never revalidate (use content hashing in filenames)
 }));
 
-// Cache-Control for API responses
+// Cache-Control for API responses that are identical for every user
 res.set('Cache-Control', 'public, max-age=300'); // 5 minutes
+
+// User-specific responses must never reach a shared cache
+res.set('Cache-Control', 'private, max-age=60');
 ```
 
 **Key design decides correctness.** Every input that changes the response belongs in the key: tenant, locale, permissions, feature flags. A key that omits the viewer is how one user's data gets served to another, and that ships as a performance win.

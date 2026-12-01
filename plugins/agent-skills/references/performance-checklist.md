@@ -82,7 +82,7 @@ When TTFB is slow (> 800ms), check each component in DevTools Network waterfall:
 - [ ] Long lists use virtualization (e.g., `react-window`)
 - [ ] No unnecessary full-page re-renders
 - [ ] Off-screen sections use `content-visibility: auto` with `contain-intrinsic-size` to skip layout/paint of non-visible areas
-- [ ] No `unload` event handlers and no `Cache-Control: no-store` on HTML responses — preserves back/forward cache (bfcache) eligibility
+- [ ] No `unload` event handlers, and no `Cache-Control: no-store` on public HTML responses — preserves back/forward cache (bfcache) eligibility. Keep `no-store` on authenticated pages that show sensitive data
 
 ## Backend Checklist
 

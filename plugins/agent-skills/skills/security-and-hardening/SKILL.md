@@ -87,7 +87,7 @@ Patterns: [Injection](references/hardening-patterns.md#injection), [XSS](referen
 ### Authentication and sessions
 
 - Hash passwords with bcrypt (≥12 rounds), scrypt, or argon2. The session secret comes from the environment, never from code.
-- Session cookies are `httpOnly`, `secure`, and `sameSite: 'lax'` or `'strict'` (the CSRF defense; `'none'` sends the cookie on cross-site requests), with a bounded `maxAge`.
+- Session cookies are `httpOnly`, `secure`, and `sameSite: 'lax'` or `'strict'` (`'none'` sends the cookie on cross-site requests), with a bounded `maxAge`. SameSite is not a complete CSRF defense, because a sibling subdomain counts as same-site: state-changing requests also need a CSRF token or an `Origin` check.
 
 Pattern: [Authentication](references/hardening-patterns.md#broken-authentication).
 
