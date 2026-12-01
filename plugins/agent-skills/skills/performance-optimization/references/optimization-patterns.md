@@ -232,10 +232,12 @@ app.use('/static', express.static('public', {
 }));
 
 // Cache-Control for API responses: pick one policy per response
-if (responseIsSameForEveryUser) {
+if (responseIsPublic) {
+  // Safe for anyone to request without signing in
   res.set('Cache-Control', 'public, max-age=300'); // shared caches may store it
 } else {
-  res.set('Cache-Control', 'private, max-age=60'); // browser only, never a shared cache
+  // Anything behind authentication, including per-account data
+  res.set('Cache-Control', 'no-store');
 }
 ```
 
