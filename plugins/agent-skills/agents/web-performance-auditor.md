@@ -89,7 +89,7 @@ Identify the framework and rendering model (React, Vue, Svelte, Angular, Next.js
 - Is there layout thrashing (reading layout properties, then writing, in a loop)?
 - Is `content-visibility: auto` used for off-screen sections?
 - Is the **View Transitions API** used appropriately to avoid perceived CLS on SPA navigations?
-- Is **bfcache** preserved? (No `unload` handlers, no `Cache-Control: no-store` on HTML)
+- Is **bfcache** preserved? (No `unload` handlers, no `Cache-Control: no-store` on public HTML; keep it on authenticated pages with sensitive data)
 - **AI-generated patterns:**
   - State duplication instead of lifting state.
   - `React.memo` / `useMemo` / `useCallback` wrapping everything "just in case" (cost without benefit; can hurt perf).

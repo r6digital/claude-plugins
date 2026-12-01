@@ -11,7 +11,7 @@ This file records every difference.
 | Upstream commit SHA | `e997ac5b9a74eab332d5e9793bb38a38c8cfdd74` |
 | Upstream commit date | 2026-11-23 |
 | Upstream version | 0.6.18 |
-| Our version | 0.6.18+r6.1 |
+| Our version | 0.6.18+r6.2 |
 | Date vendored | 2026-09-08 (first copy, 0.6.9); updated 2026-12-01 |
 | Licence | MIT — see [LICENSE](./LICENSE) |
 
@@ -109,6 +109,9 @@ change this section in the same commit.
 | `agents/code-reviewer.md`, `security-auditor.md`, `test-engineer.md`, `web-performance-auditor.md`, `accessibility-auditor.md` | Each adds a `model` line to its frontmatter. A persona without one inherits the main session model, so every review ran on Opus. |
 | `docs/agents.md` | The persona table gains a Model column and lists our three agents. |
 | `references/orchestration-patterns.md` and its copy `skills/doubt-driven-development/references/shared/orchestration-patterns.md` | A model routing table, and the note that `Explore` inherits the main session model. The two files stay identical, as upstream keeps them. |
+| `skills/security-and-hardening/SKILL.md` | SameSite is no longer called the CSRF defense. State-changing requests also need a CSRF token or an `Origin` check. |
+| `skills/performance-optimization/references/optimization-patterns.md` | The `public` Cache-Control example is limited to responses identical for every user, with a `private` example beside it. |
+| `references/performance-checklist.md` and its three copies under `skills/*/references/shared/`, `agents/web-performance-auditor.md` | The bfcache item keeps `no-store` on authenticated pages with sensitive data. |
 | `commands/ship.md` | `/ship` passes `model: "opus"` to `code-reviewer` when the change touches auth, payments, migrations, deletions, or secrets. |
 
 Upstream corrected `hooks/session-start-test.sh` itself in a later release, so
