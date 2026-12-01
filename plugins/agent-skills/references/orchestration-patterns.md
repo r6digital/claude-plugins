@@ -177,6 +177,7 @@ Each persona pins the cheapest model that does its job. The Agent tool `model` p
 | `code-reviewer` | sonnet | `/ship` | The five-axis checklist guides the review |
 | `code-reviewer` | opus (pass `model: "opus"`) | `/ship`, when the diff touches auth, payments, migrations, deletions, or secrets | A missed defect there is costly or cannot be undone |
 | `web-performance-auditor` | sonnet | `/webperf` | The audit follows a fixed list of patterns and metrics |
+| `accessibility-auditor` | sonnet | `/a11y` | The audit follows the WCAG 2.2 AA checklist |
 | `implementer` | sonnet | A task with acceptance criteria and known files, while the main session is on Opus | The design is already decided |
 | `security-auditor` | opus | `/ship`, or a change to auth, input handling, or secrets | Threat modeling needs deep reasoning about attackers |
 | `architect` | opus | Constraints conflict, or a choice changes a data model, public interface, module boundary, or migration | The decision is hard to reverse |

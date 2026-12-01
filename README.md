@@ -11,7 +11,7 @@ sessions (`claude --cloud`) both read that file, so both get the same tools.
 
 | Plugin | What it gives you |
 | --- | --- |
-| [`agent-skills`](./plugins/agent-skills) | 9 commands, 25 skills, and 4 agents for the full development cycle. Curated from [`addyosmani/agent-skills`](https://github.com/addyosmani/agent-skills) under MIT. |
+| [`agent-skills`](./plugins/agent-skills) | 10 commands, 26 skills, and 8 agents for the full development cycle. Curated from [`addyosmani/agent-skills`](https://github.com/addyosmani/agent-skills) under MIT. |
 | [`qa-loop`](./plugins/qa-loop) | 3 commands that keep the builder session and the reviewer session apart. Written here. |
 
 ## How updates reach projects
@@ -92,6 +92,7 @@ as `/spec` do not reach a plugin. Use these names:
 | `/agent-skills:constraints` | agent-skills |
 | `/agent-skills:code-simplify` | agent-skills |
 | `/agent-skills:webperf` | agent-skills |
+| `/agent-skills:a11y` | agent-skills |
 | `/qa-loop:build-kickoff` | qa-loop |
 | `/qa-loop:qa-pass` | qa-loop |
 | `/qa-loop:merge-ready` | qa-loop |
@@ -212,12 +213,6 @@ We keep the name `agent-skills` on purpose. Every command in that plugin calls
 its skills by the `agent-skills:` prefix, and the prefix comes from the plugin
 name. A rename would break every one of those calls.
 
-### The session-start notice mentions `jq`
-
-The `agent-skills` plugin runs a `SessionStart` hook that needs `jq`. Without
-`jq` it prints a notice and continues. Install `jq` in the cloud image to
-silence it. The skills work either way.
-
 ## Develop and test
 
 Load a plugin without installing it:
@@ -244,7 +239,7 @@ CI runs the same checks on every push and pull request. See
 ## Update the curated copy
 
 `plugins/agent-skills` is a curated copy of an upstream repository, pinned to a
-commit. We removed two optional hooks and corrected one test.
+commit. We removed two optional hooks and added three agents and model pins.
 [ATTRIBUTION.md](./plugins/agent-skills/ATTRIBUTION.md) records every
 difference and gives the command that diffs our copy against upstream.
 

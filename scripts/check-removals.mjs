@@ -21,6 +21,10 @@ const removed = [
     reason: 'the cache revalidates the URL and never checks the cached body',
   },
   {
+    path: 'plugins/agent-skills/hooks/sdd-cache-test.sh',
+    reason: 'it tests a cache that never checks the cached body',
+  },
+  {
     path: 'plugins/agent-skills/hooks/SDD-CACHE.md',
     reason: 'it tells the reader to wire a cache that never checks the cached body',
   },

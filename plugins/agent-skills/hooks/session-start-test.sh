@@ -19,35 +19,28 @@ const fs = require('fs');
 
 const payload = JSON.parse(fs.readFileSync(process.env.PAYLOAD_PATH, 'utf8'));
 const hasJq = process.env.HAS_JQ === '1';
+const out = payload.hookSpecificOutput;
 
-const output = payload.hookSpecificOutput;
-
-if (!output) {
-  throw new Error('payload is missing hookSpecificOutput');
+if (!out || typeof out !== 'object') {
+  throw new Error('payload is missing hookSpecificOutput (hosts reject other shapes)');
+}
+if (out.hookEventName !== 'SessionStart') {
+  throw new Error(`expected hookEventName SessionStart, got ${out.hookEventName}`);
+}
+if (typeof out.additionalContext !== 'string' || !out.additionalContext.trim()) {
+  throw new Error('additionalContext must be a non-empty string');
 }
 
-if (output.hookEventName !== 'SessionStart') {
-  throw new Error(`expected SessionStart event, got ${output.hookEventName}`);
-}
-
-const context = output.additionalContext;
-
-if (typeof context !== 'string') {
-  throw new Error('hookSpecificOutput is missing additionalContext');
-}
-
+const ctx = out.additionalContext;
 if (hasJq) {
-  if (!context.includes('agent-skills loaded.')) {
-    throw new Error('context is missing startup preface');
+  if (!ctx.includes('agent-skills loaded.')) {
+    throw new Error('additionalContext is missing startup preface');
   }
-
-  if (!context.includes('# Using Agent Skills')) {
-    throw new Error('context is missing using-agent-skills content');
+  if (!ctx.includes('# Using Agent Skills')) {
+    throw new Error('additionalContext is missing using-agent-skills content');
   }
-} else {
-  if (!context.includes('jq is required')) {
-    throw new Error('context is missing jq fallback guidance');
-  }
+} else if (!ctx.includes('jq is required')) {
+  throw new Error('additionalContext is missing jq fallback guidance');
 }
 
 console.log('session-start JSON payload OK');
